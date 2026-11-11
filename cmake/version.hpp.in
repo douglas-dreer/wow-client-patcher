@@ -1,0 +1,3 @@
+#pragma once
+
+#define WOW_CLIENT_PATCHER_VERSION "@PROJECT_VERSION@"
