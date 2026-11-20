@@ -39,8 +39,7 @@ int main()
 
     if (!fs::exists(base / "client" / "Data" / "realmlist.wtf.bak"))
     {
-        std::cerr << "backup nao criado
-";
+        std::cerr << "backup nao criado\n";
         return EXIT_FAILURE;
     }
 
