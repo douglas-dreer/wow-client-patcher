@@ -37,6 +37,13 @@ int main()
         return EXIT_FAILURE;
     }
 
+    if (!fs::exists(base / "client" / "Data" / "realmlist.wtf.bak"))
+    {
+        std::cerr << "backup nao criado
+";
+        return EXIT_FAILURE;
+    }
+
     auto second = patcher::applyManifest(*manifest, options);
     if (!second.updated.empty() || second.skipped.size() != 1)
     {
