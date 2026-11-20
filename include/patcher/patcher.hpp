@@ -12,6 +12,7 @@ struct ApplyOptions
     std::string clientRoot;
     std::string payloadDir;
     bool dryRun = false;
+    bool backup = true; // salva <arquivo>.bak antes de sobrescrever
 };
 
 struct ApplyResult

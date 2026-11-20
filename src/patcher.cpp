@@ -38,6 +38,12 @@ ApplyResult applyManifest(Manifest const& manifest, ApplyOptions const& options)
         }
 
         fs::create_directories(target.parent_path(), ec);
+        if (options.backup && fs::exists(target, ec))
+        {
+            fs::path backup = target;
+            backup += ".bak";
+            fs::copy_file(target, backup, fs::copy_options::overwrite_existing, ec);
+        }
         fs::copy_file(source, target, fs::copy_options::overwrite_existing, ec);
         if (ec)
         {
