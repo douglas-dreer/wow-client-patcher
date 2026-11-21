@@ -37,16 +37,24 @@ int main()
         return EXIT_FAILURE;
     }
 
-    if (!fs::exists(base / "client" / "Data" / "realmlist.wtf.bak"))
-    {
-        std::cerr << "backup nao criado\n";
-        return EXIT_FAILURE;
-    }
-
     auto second = patcher::applyManifest(*manifest, options);
     if (!second.updated.empty() || second.skipped.size() != 1)
     {
         std::cerr << "segunda aplicacao deveria ser idempotente\n";
+        return EXIT_FAILURE;
+    }
+
+    // Arquivo desatualizado -> deve ser reaplicado com backup.
+    std::ofstream(base / "client" / "Data" / "realmlist.wtf") << "set realmlist 127.0.0.1\n";
+    auto third = patcher::applyManifest(*manifest, options);
+    if (third.updated.size() != 1)
+    {
+        std::cerr << "terceira aplicacao deveria atualizar 1 arquivo\n";
+        return EXIT_FAILURE;
+    }
+    if (!fs::exists(base / "client" / "Data" / "realmlist.wtf.bak"))
+    {
+        std::cerr << "backup nao criado\n";
         return EXIT_FAILURE;
     }
 
