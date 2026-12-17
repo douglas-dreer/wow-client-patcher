@@ -40,14 +40,14 @@ jobs:
           mkdir -p dist
           V="${{ steps.version.outputs.value }}"
           if [ "${{ runner.os }}" = "Windows" ]; then
-            cp build/Release/launcher.exe "dist/wow-client-patcher-${V}-windows-x64.exe"
+            cp build/Release/patcher.exe "dist/wow-client-patcher-${V}-windows-x64.exe"
           else
-            cp build/launcher "dist/wow-client-patcher-${V}-${{ runner.os }}"
+            cp build/patcher "dist/wow-client-patcher-${V}-${{ runner.os }}"
           fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: launcher-${{ matrix.os }}
+          name: patcher-${{ matrix.os }}
           path: dist/*
 
   publish:
